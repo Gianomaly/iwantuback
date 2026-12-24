@@ -122,6 +122,12 @@
       <button class="primary-button" id="save-photo">Save memory <span>♡</span></button>
     </div>
   </div>
+  <div class="volume-control" aria-label="Music volume controls">
+    <span class="volume-icon" aria-hidden="true">♫</span>
+    <label for="volume-slider">Music volume</label>
+    <input id="volume-slider" type="range" min="0" max="100" value="10" step="1" aria-label="Music volume">
+    <output id="volume-value" for="volume-slider">10%</output>
+  </div>
   <audio id="site-audio" preload="none"></audio>
   <script src="script.js"></script>
 </body>
