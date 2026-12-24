@@ -82,3 +82,18 @@ h2{font-size:clamp(43px,7vw,64px);line-height:1.05;margin:10px 0 12px}
 .apology-letter .letter-signature{font-family:"Playfair Display",serif;font-size:15px;line-height:1.8;color:#596456;text-align:right;margin-top:28px}
 .apology-letter .letter-signature span{font-size:23px;font-style:italic;color:#9a7049}
 @media(max-width:650px){.apology-letter{padding:28px 23px;margin:24px auto}.apology-letter p{font-size:14px;line-height:1.85}.apology-letter h3{font-size:27px}.apology-letter:before{inset:7px}}
+
+/* Private shared album sign-in */
+.album-auth{max-width:430px;margin:30px auto 10px;padding:28px 30px;text-align:left;background:rgba(0,0,0,.13);border:1px solid rgba(201,166,107,.35);border-radius:5px}
+.auth-heading{text-align:center;font-family:"Playfair Display",serif;font-size:23px;color:var(--cream);margin-bottom:8px}
+.album-auth>.muted{text-align:center;margin:0 0 22px}
+.album-auth label{display:block;font-size:11px;color:#d8cdbb;margin:13px 0 7px}
+.album-auth input{width:100%;padding:12px 13px;border:1px solid rgba(201,166,107,.35);border-radius:3px;background:rgba(0,0,0,.2);color:var(--cream);font:13px "DM Sans",sans-serif}
+.album-auth input:focus{outline:1px solid var(--gold)}
+.album-auth .primary-button{width:100%;margin-top:20px}
+.auth-status{min-height:18px;margin:13px 0 0;text-align:center;font-size:11px;color:#d8b982;overflow-wrap:anywhere}
+.auth-status.error{color:#e6a49a}
+.album-private[hidden],.album-auth[hidden]{display:none}
+.album-account-bar{max-width:600px;margin:25px auto 0;display:flex;align-items:center;justify-content:space-between;color:#d8b982;font-size:12px}
+.album-account-bar .text-button{margin:0}
+.primary-button:disabled{opacity:.65;cursor:wait}
