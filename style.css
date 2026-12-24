@@ -1,0 +1,64 @@
+:root{--forest:#17251f;--forest-soft:#253a30;--cream:#f6f0e5;--paper:#fffaf1;--gold:#c9a66b;--muted:#8e8a7f;--red:#a64e48;--line:#e8dfd0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--forest);color:var(--cream);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+.ambient{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(110px);opacity:.16;pointer-events:none;z-index:-1}
+.ambient-one{background:#b78a54;top:-190px;left:-130px}.ambient-two{background:#547c61;right:-180px;bottom:-220px}
+.topbar{height:76px;max-width:1160px;margin:auto;padding:0 34px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:"Playfair Display",serif;font-size:20px;color:var(--cream);text-decoration:none}.brand span,.tiny-footer span{color:var(--gold)}
+.top-note{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:#b9b4a8}
+main{min-height:calc(100vh - 76px);padding:32px 20px 80px;display:flex;justify-content:center;align-items:flex-start}
+.screen{display:none;width:100%;max-width:720px;animation:fadeUp .55s ease both}.screen.active{display:block}
+.hero-card,.message-card,.album-wrap{position:relative;text-align:center;padding:54px 64px 38px;border:1px solid rgba(201,166,107,.25);background:linear-gradient(145deg,rgba(255,250,241,.07),rgba(255,250,241,.025));border-radius:8px;box-shadow:0 25px 80px rgba(0,0,0,.17)}
+.eyebrow{font-size:10px;letter-spacing:2.3px;color:var(--gold);font-weight:700}.sparkle{font-size:14px;margin-right:7px}
+.ornament{font-size:31px;color:var(--gold);margin:28px 0 18px}
+.small-kicker{font-family:"Playfair Display",serif;font-style:italic;color:#c9bda9;font-size:18px;margin:0 0 12px}
+h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}
+h1{font-size:clamp(37px,6vw,58px);line-height:1.13;margin:0;letter-spacing:-1.5px}
+h1 em{color:#d8b982;font-weight:500}
+h2{font-size:clamp(43px,7vw,64px);line-height:1.05;margin:10px 0 12px}
+.intro{font-size:14px;line-height:1.8;color:#c3beb3;max-width:440px;margin:18px auto 28px}
+.song-card{max-width:440px;margin:30px auto 8px;padding:13px 16px;display:flex;align-items:center;gap:14px;text-align:left;border:1px solid rgba(201,166,107,.24);background:rgba(0,0,0,.13);border-radius:6px}
+.vinyl{width:47px;height:47px;flex:0 0 47px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#252c26 0 3px,#3b4036 4px 5px);color:#d8b982;font-size:20px;box-shadow:0 0 0 3px rgba(201,166,107,.15)}
+.song-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}.song-info strong{font-size:12px;color:#f4ead8}.song-info span{font-size:11px;color:#aaa597}
+.play-button{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;background:transparent;color:var(--gold);cursor:pointer}
+.audio-hint{font-size:10px;color:#999487;margin:8px 0 23px}
+.primary-button,.secondary-button{border:0;border-radius:3px;padding:16px 22px;font:600 12px "DM Sans",sans-serif;letter-spacing:.2px;cursor:pointer;transition:transform .2s,background .2s}
+.primary-button{background:var(--gold);color:#1d261f}.primary-button:hover,.secondary-button:hover{transform:translateY(-2px)}
+.primary-button span,.secondary-button span{margin-left:13px;font-size:16px}
+.hero-card>.primary-button{width:100%;max-width:440px}
+.secondary-button{background:transparent;border:1px solid rgba(201,166,107,.55);color:var(--cream)}
+.text-button{border:0;background:none;color:#c7bda9;font:500 11px "DM Sans",sans-serif;padding:12px;cursor:pointer}
+.tiny-footer{font-size:10px;color:#8f9186;letter-spacing:.5px;margin-top:34px}
+.heart-illustration{font-size:52px;color:#c98c7e;margin:25px 0 12px;animation:heartbeat 2.3s infinite}
+.big-message{font-family:"Playfair Display",serif;font-size:clamp(27px,5vw,39px);font-style:italic;color:#d8b982;margin:0}
+.button-stack{display:flex;flex-direction:column;gap:10px;max-width:440px;margin:28px auto 0}
+.button-stack .primary-button,.button-stack .secondary-button{width:100%}
+.letter-placeholder{max-width:440px;margin:30px auto;padding:30px 25px;border:1px dashed rgba(201,166,107,.45);background:rgba(0,0,0,.12);border-radius:5px}
+.letter-icon{font-size:25px;color:var(--gold)}.letter-placeholder p{font-size:13px;line-height:1.7;color:#c8c0b2}.letter-placeholder strong{color:var(--cream);font-family:"Playfair Display",serif;font-size:19px}.muted{color:#aaa597;font-size:12px;line-height:1.7}
+.album-wrap{max-width:900px;padding:48px 48px 38px}.album-wrap h2{margin-top:13px}
+.upload-panel{max-width:600px;margin:28px auto 34px;padding:25px;border:1px dashed rgba(201,166,107,.5);background:rgba(0,0,0,.12);border-radius:5px}
+#photo-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.upload-label{display:inline-block;background:var(--gold);color:#1d261f;padding:14px 24px;border-radius:3px;font-weight:700;font-size:12px;cursor:pointer}.upload-label span{font-size:17px;margin-right:8px}
+.upload-panel .muted{margin:13px 0 5px}.storage-note{font-size:10px;color:#9b9689;margin:0}
+.album-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left}
+.empty-state{grid-column:1/-1;padding:45px 15px;border:1px solid rgba(201,166,107,.18);border-radius:5px;color:#c9c0b2;text-align:center}.empty-state span{display:block;font-size:34px;color:var(--gold);margin-bottom:10px}.empty-state strong{font-family:"Playfair Display",serif;font-size:19px;font-weight:500}.empty-state p{font-size:12px;color:#999487}
+.memory-card{overflow:hidden;border:1px solid rgba(201,166,107,.2);background:rgba(0,0,0,.15);border-radius:5px}
+.memory-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.memory-copy{padding:13px}.memory-date{font-size:10px;letter-spacing:1px;color:var(--gold);text-transform:uppercase}.memory-description{font-family:"Playfair Display",serif;font-size:15px;line-height:1.5;margin:7px 0 10px;overflow-wrap:anywhere}
+.delete-memory{border:0;background:none;color:#b9a99b;font-size:10px;padding:0;cursor:pointer}
+.album-bottom{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin-top:30px}
+.modal{display:none;position:fixed;inset:0;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(5px)}
+.modal-card{position:relative;z-index:1;width:min(100%,430px);max-height:90vh;overflow:auto;background:var(--paper);color:var(--forest);padding:30px;border-radius:6px;box-shadow:0 20px 70px #0008}
+.modal-close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:25px;color:#6e6a60;cursor:pointer}
+.modal-card .eyebrow{margin-bottom:10px}.modal-card h3{font-size:27px;margin:0 0 18px}
+#photo-preview{width:100%;max-height:210px;object-fit:contain;background:#eee6d9;margin-bottom:15px}
+.modal-card label{display:block;font-size:11px;font-weight:700;margin:12px 0 6px}
+.modal-card input,.modal-card textarea{width:100%;border:1px solid #d9d0c2;background:white;padding:11px;font:13px "DM Sans",sans-serif;color:#28352d;border-radius:3px}
+.modal-card .primary-button{width:100%;margin-top:18px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}36%{transform:scale(1.08)}}
+@media(max-width:650px){.topbar{height:64px;padding:0 20px}.top-note{font-size:8px;letter-spacing:1px}main{padding:18px 12px 45px}.hero-card,.message-card{padding:38px 22px 28px}.album-wrap{padding:36px 18px 28px}.eyebrow{font-size:9px;letter-spacing:1.6px}h1{font-size:clamp(35px,10vw,49px)}.song-card{padding:11px}.song-info strong{font-size:11px}.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.upload-panel{padding:20px 12px}.album-bottom{gap:8px}}
+@media(max-width:390px){.album-grid{grid-template-columns:1fr 1fr}.memory-copy{padding:10px}.memory-description{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
