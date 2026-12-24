@@ -70,3 +70,15 @@ h2{font-size:clamp(43px,7vw,64px);line-height:1.05;margin:10px 0 12px}
 .volume-control input{width:105px;accent-color:var(--gold);cursor:pointer}
 .volume-control output{min-width:30px;font-size:10px;color:#d8b982;text-align:right}
 @media(max-width:650px){.volume-control{right:12px;bottom:12px;gap:7px;padding:9px 11px}.volume-control input{width:82px}.volume-control label{font-size:10px}}
+
+
+/* Personal apology letter */
+.apology-letter{max-width:560px;margin:30px auto;padding:34px 38px;text-align:left;background:var(--paper);color:#344238;border:1px solid rgba(201,166,107,.55);border-radius:5px;box-shadow:0 14px 38px rgba(0,0,0,.18);position:relative}
+.apology-letter:before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,166,107,.28);pointer-events:none;border-radius:2px}
+.apology-letter .letter-topline{text-align:center;font-size:9px;letter-spacing:2px;color:#a7834f;font-weight:700;margin:0 0 22px}
+.apology-letter h3{font-size:30px;text-align:center;color:#344238;margin:0 0 25px}
+.apology-letter p{font-family:"Playfair Display",serif;font-size:15px;line-height:1.9;color:#4d594e;margin:0 0 17px}
+.apology-letter .letter-signoff{font-size:17px;color:#344238;font-style:italic;margin-top:25px}
+.apology-letter .letter-signature{font-family:"Playfair Display",serif;font-size:15px;line-height:1.8;color:#596456;text-align:right;margin-top:28px}
+.apology-letter .letter-signature span{font-size:23px;font-style:italic;color:#9a7049}
+@media(max-width:650px){.apology-letter{padding:28px 23px;margin:24px auto}.apology-letter p{font-size:14px;line-height:1.85}.apology-letter h3{font-size:27px}.apology-letter:before{inset:7px}}
