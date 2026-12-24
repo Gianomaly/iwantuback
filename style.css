@@ -62,3 +62,21 @@ h2{font-size:clamp(43px,7vw,64px);line-height:1.05;margin:10px 0 12px}
 @media(max-width:650px){.topbar{height:64px;padding:0 20px}.top-note{font-size:8px;letter-spacing:1px}main{padding:18px 12px 45px}.hero-card,.message-card{padding:38px 22px 28px}.album-wrap{padding:36px 18px 28px}.eyebrow{font-size:9px;letter-spacing:1.6px}h1{font-size:clamp(35px,10vw,49px)}.song-card{padding:11px}.song-info strong{font-size:11px}.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.upload-panel{padding:20px 12px}.album-bottom{gap:8px}}
 @media(max-width:390px){.album-grid{grid-template-columns:1fr 1fr}.memory-copy{padding:10px}.memory-description{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Love-letter envelope home */
+.letters-cover{position:relative;text-align:center;padding:48px 42px 36px;border:1px solid rgba(201,166,107,.3);background:linear-gradient(145deg,rgba(255,250,241,.08),rgba(255,250,241,.025));border-radius:9px;box-shadow:0 25px 80px rgba(0,0,0,.2)}
+.cover-heart{font-size:42px;color:#d8b982;margin:18px 0 8px}
+.letters-cover h1{font-size:clamp(39px,6vw,58px)}
+.letters-cover .intro{margin-bottom:25px}
+.letter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;max-width:570px;margin:30px auto 0}
+.envelope-card{position:relative;min-height:190px;padding:22px 15px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;border:1px solid rgba(201,166,107,.45);border-radius:7px;background:linear-gradient(145deg,#f8eedc,#e9d9bd);color:#28352d;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.15);transition:transform .25s,box-shadow .25s}
+.envelope-card:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,rgba(176,139,91,.17) 50%,transparent 50.5%);pointer-events:none}
+.envelope-card:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 14px 30px rgba(0,0,0,.24)}
+.envelope-stamp{position:absolute;right:12px;top:10px;width:27px;height:27px;display:grid;place-items:center;border:1px solid #b88d5a;border-radius:50%;color:#a64e48;font-size:14px}
+.envelope-art{font-size:38px;line-height:1;color:#a87550;margin-bottom:3px}
+.envelope-card strong{font-family:"Playfair Display",serif;font-size:19px;font-weight:600}
+.envelope-card small{font-size:10px;color:#726b5e}
+.open-label{margin-top:7px;font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#986d43}
+.letters-home{border:1px solid rgba(201,166,107,.4);background:transparent;color:var(--cream);border-radius:20px;padding:8px 13px;font:500 10px "DM Sans",sans-serif;cursor:pointer}
+#letters{max-width:760px}
+@media(max-width:650px){.letters-cover{padding:35px 17px 27px}.letter-grid{gap:10px}.envelope-card{min-height:165px;padding:18px 9px}.envelope-card strong{font-size:17px}.envelope-card small{font-size:9px}.letters-home{padding:7px 9px;font-size:9px}.top-note{display:none}}
