@@ -80,6 +80,14 @@ const ALLOWED_USERS = [
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const grid = document.getElementById("album-grid");
 const emptyState = document.getElementById("empty-state");
+const lightbox = document.getElementById("photo-lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const lightboxCaption = document.getElementById("lightbox-caption");
+const lightboxClose = document.getElementById("lightbox-close");
+const lightboxPrev = document.getElementById("lightbox-prev");
+const lightboxNext = document.getElementById("lightbox-next");
+let lightboxMemories = [];
+let lightboxIndex = 0;
 const modal = document.getElementById("photo-modal");
 const preview = document.getElementById("photo-preview");
 const descriptionInput = document.getElementById("photo-description");
@@ -113,6 +121,7 @@ async function renderAlbum() {
   if (renderVersion !== albumRenderVersion) return;
   if (result.error) { setAuthStatus(result.error.message, true); return; }
   const memories = result.data || [];
+  lightboxMemories = [];
   grid.querySelectorAll(".memory-card").forEach(card => card.remove());
   emptyState.style.display = memories.length ? "none" : "block";
   for (const memory of memories) {
@@ -122,9 +131,16 @@ async function renderAlbum() {
     if (signedResult.error) continue;
     const card = document.createElement("article");
     card.className = "memory-card";
+    const photoButton = document.createElement("button");
+    photoButton.type = "button";
+    photoButton.className = "memory-photo-button";
+    photoButton.setAttribute("aria-label", "View photo: " + (memory.description || "Saved memory"));
     const image = document.createElement("img");
     image.src = signedResult.data.signedUrl;
     image.alt = memory.description || "A saved memory";
+    const photoIndex = lightboxMemories.push({ url: signedResult.data.signedUrl, description: memory.description || "A little moment worth keeping." }) - 1;
+    photoButton.addEventListener("click", () => openLightbox(photoIndex));
+    photoButton.append(image);
     const copy = document.createElement("div");
     copy.className = "memory-copy";
     const description = document.createElement("p");
@@ -142,7 +158,7 @@ async function renderAlbum() {
       await renderAlbum();
     });
     copy.append(description, remove);
-    card.append(image, copy);
+    card.append(photoButton, copy);
     grid.append(card);
   }
 }
@@ -150,6 +166,41 @@ function showAlbumAccess(isSignedIn) {
   authPanel.hidden = isSignedIn;
   privateAlbum.hidden = !isSignedIn;
 }
+
+function showLightboxPhoto() {
+  const memory = lightboxMemories[lightboxIndex];
+  if (!memory) return;
+  lightboxImage.src = memory.url;
+  lightboxCaption.textContent = memory.description;
+  lightboxPrev.disabled = lightboxIndex <= 0;
+  lightboxNext.disabled = lightboxIndex >= lightboxMemories.length - 1;
+}
+function openLightbox(index) {
+  if (!lightboxMemories.length) return;
+  lightboxIndex = index;
+  showLightboxPhoto();
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  lightboxClose.focus();
+}
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+  lightboxImage.removeAttribute("src");
+  document.body.style.overflow = "";
+}
+lightboxClose.addEventListener("click", closeLightbox);
+lightboxPrev.addEventListener("click", () => { if (lightboxIndex > 0) { lightboxIndex--; showLightboxPhoto(); } });
+lightboxNext.addEventListener("click", () => { if (lightboxIndex < lightboxMemories.length - 1) { lightboxIndex++; showLightboxPhoto(); } });
+lightbox.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
+document.addEventListener("keydown", event => {
+  if (!lightbox.classList.contains("open")) return;
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowLeft" && lightboxIndex > 0) { lightboxIndex--; showLightboxPhoto(); }
+  if (event.key === "ArrowRight" && lightboxIndex < lightboxMemories.length - 1) { lightboxIndex++; showLightboxPhoto(); }
+});
+
 async function checkAlbumSession() {
   const sessionResult = await supabaseClient.auth.getSession();
   if (sessionResult.error) throw sessionResult.error;
