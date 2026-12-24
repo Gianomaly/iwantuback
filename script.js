@@ -82,7 +82,6 @@ const grid = document.getElementById("album-grid");
 const emptyState = document.getElementById("empty-state");
 const modal = document.getElementById("photo-modal");
 const preview = document.getElementById("photo-preview");
-const dateInput = document.getElementById("photo-date");
 const descriptionInput = document.getElementById("photo-description");
 const authPanel = document.getElementById("album-auth");
 const privateAlbum = document.getElementById("album-private");
@@ -107,8 +106,7 @@ function showAlbumAccess(isSignedIn) {
 async function renderAlbum() {
   if (!activeUser) return;
   const result = await supabaseClient.from("memories")
-    .select("id, storage_path, description, memory_date, uploaded_by, created_at")
-    .order("memory_date", { ascending: false, nullsFirst: false })
+    .select("id, storage_path, description, uploaded_by, created_at")
     .order("created_at", { ascending: false });
   if (result.error) { setAuthStatus(result.error.message, true); return; }
   const memories = result.data || [];
@@ -124,9 +122,6 @@ async function renderAlbum() {
     image.alt = memory.description || "A saved memory";
     const copy = document.createElement("div");
     copy.className = "memory-copy";
-    const date = document.createElement("div");
-    date.className = "memory-date";
-    date.textContent = formatDate(memory.memory_date);
     const description = document.createElement("p");
     description.className = "memory-description";
     description.textContent = memory.description || "A little moment worth keeping.";
@@ -141,7 +136,7 @@ async function renderAlbum() {
       if (rowRemoval.error) { alert("The memory details couldn't be removed: " + rowRemoval.error.message); return; }
       await renderAlbum();
     });
-    copy.append(date, description, remove);
+    copy.append(description, remove);
     card.append(image, copy);
     grid.append(card);
   }
@@ -210,7 +205,6 @@ function openPhotoEditor(index) {
   const file = pendingFiles[index];
   if (!file) { document.getElementById("photo-input").value = ""; return; }
   preview.src = URL.createObjectURL(file);
-  dateInput.value = "";
   descriptionInput.value = "";
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
@@ -239,7 +233,6 @@ document.getElementById("save-photo").addEventListener("click", async () => {
     const insert = await supabaseClient.from("memories").insert({
       storage_path: storagePath,
       description: descriptionInput.value.trim(),
-      memory_date: dateInput.value || null,
       uploaded_by: activeUser.id
     });
     if (insert.error) {
