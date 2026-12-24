@@ -25,14 +25,11 @@
         <div class="ornament" aria-hidden="true">✦</div>
         <p class="small-kicker">I had a song in mind...</p>
         <h1>I thought this song<br>would be what my<br><em>Christmas is all about.</em></h1>
-        <p class="intro">Some songs say the things we don't quite know how to say.</p>
         <div class="song-card">
           <div class="vinyl"><span>♪</span></div>
           <div class="song-info"><strong>Merry Christmas, Please Don't Call</strong><span>a song for this Christmas</span></div>
           <button class="play-button" data-audio="song-one" aria-label="Play or pause song">▶</button>
         </div>
-        <audio id="song-one" src="assets/merry-christmas-please-dont-call.mp3" preload="none"></audio>
-        <p class="audio-hint" id="audio-hint-one">Add your song file to assets to make it play.</p>
         <button class="primary-button" data-go="second">There's something else I want to tell you <span>→</span></button>
         <div class="tiny-footer">made with a little hope <span>♡</span></div>
       </div>
@@ -45,14 +42,11 @@
         <p class="small-kicker">Turns out...</p>
         <h2>I was wrong.</h2>
         <p class="big-message">I still want you back.</p>
-        <p class="intro">And there's a lot more I wish I could tell you.</p>
         <div class="song-card">
           <div class="vinyl"><span>♪</span></div>
           <div class="song-info"><strong>What If I Call</strong><span>merry christmas, I miss you</span></div>
           <button class="play-button" data-audio="song-two" aria-label="Play or pause song">▶</button>
         </div>
-        <audio id="song-two" src="assets/what-if-i-call.mp3" preload="none"></audio>
-        <p class="audio-hint" id="audio-hint-two">Add your song file to assets to make it play.</p>
         <div class="button-stack">
           <button class="primary-button" data-go="apology">There's an apology I owe you <span>♡</span></button>
           <button class="secondary-button" data-go="album">Our little collection of memories <span>→</span></button>
@@ -69,6 +63,11 @@
         <p class="small-kicker">A letter for you</p>
         <h2>I'm sorry.</h2>
         <p class="intro">I want to take responsibility for leaving and for the hurt I caused.</p>
+        <div class="song-card">
+          <div class="vinyl"><span>♪</span></div>
+          <div class="song-info"><strong>I'm Scared I'll Never Sleep Again</strong><span>a song for the words I owe you</span></div>
+          <button class="play-button" data-track="apology" aria-label="Play or pause song">▶</button>
+        </div>
         <div class="letter-placeholder">
           <span class="letter-icon">✉</span>
           <p><strong>My apology to you</strong></p>
@@ -87,6 +86,11 @@
         <p class="small-kicker">A place for us</p>
         <h2>Our memories.</h2>
         <p class="intro">Every photo has a story. Let's keep them here.</p>
+        <div class="song-card">
+          <div class="vinyl"><span>♪</span></div>
+          <div class="song-info"><strong>Mahika</strong><span>for the memories that stay</span></div>
+          <button class="play-button" data-track="album" aria-label="Play or pause song">▶</button>
+        </div>
         <div class="upload-panel">
           <label class="upload-label" for="photo-input"><span>＋</span> Add a memory</label>
           <input id="photo-input" type="file" accept="image/*" multiple>
@@ -118,6 +122,7 @@
       <button class="primary-button" id="save-photo">Save memory <span>♡</span></button>
     </div>
   </div>
+  <audio id="site-audio" preload="none"></audio>
   <script src="script.js"></script>
 </body>
 </html>
