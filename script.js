@@ -1,24 +1,26 @@
 const screens = [...document.querySelectorAll(".screen")];
 const siteAudio = document.getElementById("site-audio");
 // Keep the music gentle even when the device volume is turned up.
-siteAudio.volume = 0.10;
+siteAudio.volume = 0.02;
 const volumeSlider = document.getElementById("volume-slider");
 const volumeValue = document.getElementById("volume-value");
 
+// The slider is intentionally capped at 5% to prevent unexpectedly loud playback.
 function setMusicVolume(value) {
-  const volume = Math.max(0, Math.min(1, Number(value) / 100));
+  const percent = Math.max(0, Math.min(5, Number(value)));
+  const volume = percent / 100;
   siteAudio.volume = volume;
-  volumeSlider.value = String(Math.round(volume * 100));
-  volumeValue.textContent = `${Math.round(volume * 100)}%`;
+  volumeSlider.value = String(percent);
+  volumeValue.textContent = `${percent}%`;
   try { localStorage.setItem("iwantuback-music-volume", String(volume)); } catch (error) {}
 }
 
 try {
   const savedVolume = localStorage.getItem("iwantuback-music-volume");
-  if (savedVolume !== null) setMusicVolume(Number(savedVolume) * 100);
-  else setMusicVolume(10);
+  if (savedVolume !== null) setMusicVolume(Math.min(5, Number(savedVolume) * 100));
+  else setMusicVolume(2);
 } catch (error) {
-  setMusicVolume(10);
+  setMusicVolume(2);
 }
 
 volumeSlider.addEventListener("input", event => setMusicVolume(event.target.value));
