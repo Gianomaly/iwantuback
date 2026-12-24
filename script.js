@@ -5,9 +5,9 @@ siteAudio.volume = 0.02;
 const volumeSlider = document.getElementById("volume-slider");
 const volumeValue = document.getElementById("volume-value");
 
-// The slider is intentionally capped at 5% to prevent unexpectedly loud playback.
+// The slider provides the full 1% to 100% volume range.
 function setMusicVolume(value) {
-  const percent = Math.max(0, Math.min(5, Number(value)));
+  const percent = Math.max(1, Math.min(100, Number(value)));
   const volume = percent / 100;
   siteAudio.volume = volume;
   volumeSlider.value = String(percent);
@@ -17,7 +17,7 @@ function setMusicVolume(value) {
 
 try {
   const savedVolume = localStorage.getItem("iwantuback-music-volume");
-  if (savedVolume !== null) setMusicVolume(Math.min(5, Number(savedVolume) * 100));
+  if (savedVolume !== null) setMusicVolume(Math.max(1, Math.min(100, Number(savedVolume) * 100)));
   else setMusicVolume(2);
 } catch (error) {
   setMusicVolume(2);
