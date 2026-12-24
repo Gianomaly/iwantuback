@@ -97,3 +97,22 @@ h2{font-size:clamp(43px,7vw,64px);line-height:1.05;margin:10px 0 12px}
 .album-account-bar{max-width:600px;margin:25px auto 0;display:flex;align-items:center;justify-content:space-between;color:#d8b982;font-size:12px}
 .album-account-bar .text-button{margin:0}
 .primary-button:disabled{opacity:.65;cursor:wait}
+
+
+/* Click-to-view photo lightbox */
+.memory-photo-button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;line-height:0}
+.memory-photo-button img{transition:transform .25s ease}
+.memory-photo-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.memory-photo-button:hover img{transform:scale(1.035)}}
+.lightbox{display:none;position:fixed;inset:0;z-index:30;background:rgba(8,13,10,.94);align-items:center;justify-content:center;padding:64px 70px 38px}
+.lightbox.open{display:flex}
+.lightbox-figure{margin:0;max-width:min(100%,1100px);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
+.lightbox-figure img{display:block;max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;object-fit:contain;border-radius:3px;box-shadow:0 15px 60px #0008}
+.lightbox-figure figcaption{max-width:700px;text-align:center;color:#f6f0e5;font:italic 17px/1.5 "Playfair Display",serif;overflow-wrap:anywhere}
+.lightbox-close,.lightbox-nav{position:absolute;display:grid;place-items:center;border:1px solid rgba(201,166,107,.55);background:rgba(23,37,31,.85);color:var(--cream);cursor:pointer;border-radius:50%}
+.lightbox-close{top:20px;right:22px;width:44px;height:44px;font-size:29px}
+.lightbox-nav{top:50%;width:46px;height:46px;font-size:32px;transform:translateY(-50%)}
+.lightbox-prev{left:18px}.lightbox-next{right:18px}
+.lightbox-nav:disabled{opacity:.25;cursor:default}
+@media(max-width:650px){.lightbox{padding:65px 48px 28px}.lightbox-figure img{max-height:calc(100vh - 165px)}.lightbox-figure figcaption{font-size:15px}.lightbox-close{top:12px;right:12px}.lightbox-prev{left:7px}.lightbox-next{right:7px}.lightbox-nav{width:38px;height:38px;font-size:27px}}
+@media(prefers-reduced-motion:reduce){.memory-photo-button img{transition:none}}
