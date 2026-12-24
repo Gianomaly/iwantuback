@@ -80,3 +80,12 @@ h2{font-size:clamp(43px,7vw,64px);line-height:1.05;margin:10px 0 12px}
 .letters-home{border:1px solid rgba(201,166,107,.4);background:transparent;color:var(--cream);border-radius:20px;padding:8px 13px;font:500 10px "DM Sans",sans-serif;cursor:pointer}
 #letters{max-width:760px}
 @media(max-width:650px){.letters-cover{padding:35px 17px 27px}.letter-grid{gap:10px}.envelope-card{min-height:165px;padding:18px 9px}.envelope-card strong{font-size:17px}.envelope-card small{font-size:9px}.letters-home{padding:7px 9px;font-size:9px}.top-note{display:none}}
+
+
+/* Persistent music volume control, visible on every page */
+.volume-control{position:fixed;right:22px;bottom:20px;z-index:8;display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(23,37,31,.96);border:1px solid rgba(201,166,107,.5);border-radius:30px;box-shadow:0 8px 25px rgba(0,0,0,.3);color:var(--cream);backdrop-filter:blur(10px)}
+.volume-icon{color:var(--gold);font-size:17px}
+.volume-control label{font-size:11px;white-space:nowrap}
+.volume-control input{width:105px;accent-color:var(--gold);cursor:pointer}
+.volume-control output{min-width:30px;font-size:10px;color:#d8b982;text-align:right}
+@media(max-width:650px){.volume-control{right:12px;bottom:12px;gap:7px;padding:9px 11px}.volume-control input{width:82px}.volume-control label{font-size:10px}}
