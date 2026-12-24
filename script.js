@@ -1,7 +1,7 @@
 const screens = [...document.querySelectorAll(".screen")];
 const siteAudio = document.getElementById("site-audio");
 // Keep the music gentle even when the device volume is turned up.
-siteAudio.volume = 0.15;
+siteAudio.volume = 0.03;
 
 const tracks = {
   home: "assets/merry-christmas-please-dont-call.mp3",
