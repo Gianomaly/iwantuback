@@ -103,14 +103,29 @@
           <div class="song-info"><strong>Mahika</strong><span>for the memories that stay</span></div>
           <button class="play-button" data-track="album" aria-label="Play or pause song">▶</button>
         </div>
-        <div class="upload-panel">
-          <label class="upload-label" for="photo-input"><span>＋</span> Add a memory</label>
-          <input id="photo-input" type="file" accept="image/*" multiple>
-          <p class="muted">Choose photos, then give each one a date and a little description.</p>
-          <p class="storage-note">Photos added here are saved in this browser on this device for now.</p>
-        </div>
-        <div class="album-grid" id="album-grid">
-          <div class="empty-state" id="empty-state"><span>♡</span><strong>Our album starts here.</strong><p>When you're ready, add a photo and its story.</p></div>
+        <section class="album-auth" id="album-auth">
+          <div class="auth-heading">A little place just for us ♡</div>
+          <p class="muted">Sign in to see the memories we've saved together.</p>
+          <form id="album-login-form">
+            <label for="album-email">Email address</label>
+            <input id="album-email" type="email" autocomplete="username" required placeholder="Your email">
+            <label for="album-password">Password</label>
+            <input id="album-password" type="password" autocomplete="current-password" required placeholder="Your password">
+            <button class="primary-button" type="submit" id="album-login-button">Open our album <span>♡</span></button>
+            <p class="auth-status" id="auth-status" role="status"></p>
+          </form>
+        </section>
+        <div class="album-private" id="album-private" hidden>
+          <div class="album-account-bar"><span>Our private album ♡</span><button class="text-button" id="album-logout" type="button">Sign out</button></div>
+          <div class="upload-panel">
+            <label class="upload-label" for="photo-input"><span>＋</span> Add a memory</label>
+            <input id="photo-input" type="file" accept="image/*" multiple>
+            <p class="muted">Choose photos, then give each one a date and a little description.</p>
+            <p class="storage-note">Shared privately between the two of you.</p>
+          </div>
+          <div class="album-grid" id="album-grid">
+            <div class="empty-state" id="empty-state"><span>♡</span><strong>Our album starts here.</strong><p>When you're ready, add a photo and its story.</p></div>
+          </div>
         </div>
         <div class="album-bottom">
           <button class="secondary-button" data-go="apology">← Back to my letter</button>
@@ -141,6 +156,7 @@
     <output id="volume-value" for="volume-slider">2%</output>
   </div>
   <audio id="site-audio" preload="none"></audio>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
 </body>
 </html>
