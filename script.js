@@ -103,17 +103,22 @@ function showAlbumAccess(isSignedIn) {
   authPanel.hidden = isSignedIn;
   privateAlbum.hidden = !isSignedIn;
 }
+let albumRenderVersion = 0;
 async function renderAlbum() {
   if (!activeUser) return;
+  const renderVersion = ++albumRenderVersion;
   const result = await supabaseClient.from("memories")
     .select("id, storage_path, description, uploaded_by, created_at")
     .order("created_at", { ascending: false });
+  if (renderVersion !== albumRenderVersion) return;
   if (result.error) { setAuthStatus(result.error.message, true); return; }
   const memories = result.data || [];
   grid.querySelectorAll(".memory-card").forEach(card => card.remove());
   emptyState.style.display = memories.length ? "none" : "block";
   for (const memory of memories) {
+    if (renderVersion !== albumRenderVersion) return;
     const signedResult = await supabaseClient.storage.from("memories").createSignedUrl(memory.storage_path, 3600);
+    if (renderVersion !== albumRenderVersion) return;
     if (signedResult.error) continue;
     const card = document.createElement("article");
     card.className = "memory-card";
