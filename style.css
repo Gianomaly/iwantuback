@@ -77,9 +77,8 @@ h2{font-size:clamp(43px,7vw,64px);line-height:1.05;margin:10px 0 12px}
 .envelope-card strong{font-family:"Playfair Display",serif;font-size:19px;font-weight:600}
 .envelope-card small{font-size:10px;color:#726b5e}
 .open-label{margin-top:7px;font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#986d43}
-.letters-home{border:1px solid rgba(201,166,107,.4);background:transparent;color:var(--cream);border-radius:20px;padding:8px 13px;font:500 10px "DM Sans",sans-serif;cursor:pointer}
 #letters{max-width:760px}
-@media(max-width:650px){.letters-cover{padding:35px 17px 27px}.letter-grid{gap:10px}.envelope-card{min-height:165px;padding:18px 9px}.envelope-card strong{font-size:17px}.envelope-card small{font-size:9px}.letters-home{padding:7px 9px;font-size:9px}.top-note{display:none}}
+@media(max-width:650px){.letters-cover{padding:35px 17px 27px}.letter-grid{gap:10px}.envelope-card{min-height:165px;padding:18px 9px}.envelope-card strong{font-size:17px}.envelope-card small{font-size:9px}.top-note{display:none}}
 
 
 /* Persistent music volume control, visible on every page */
