@@ -40,6 +40,15 @@ async function switchTrack(screenId, shouldPlay = musicStartedByVisitor) {
   }
 }
 
+// Browsers block sound on a fresh visit until the visitor interacts.
+document.addEventListener("pointerdown", event => {
+  if (musicStartedByVisitor || event.target.closest(".play-button")) return;
+  const activeScreen = document.querySelector(".screen.active");
+  if (!activeScreen || !tracks[activeScreen.id]) return;
+  musicStartedByVisitor = true;
+  switchTrack(activeScreen.id, true);
+}, { once: true });
+
 function showScreen(id) {
   screens.forEach(screen => screen.classList.toggle("active", screen.id === id));
   switchTrack(id);
