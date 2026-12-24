@@ -1,38 +1,86 @@
 const screens = [...document.querySelectorAll(".screen")];
-const audios = [...document.querySelectorAll("audio")];
+const siteAudio = document.getElementById("site-audio");
+
+const tracks = {
+  home: "assets/merry-christmas-please-dont-call.mp3",
+  second: "assets/what-if-i-call.mp3",
+  apology: "assets/im-scared-ill-never-sleep-again.mp3",
+  album: "assets/mahika.mp3"
+};
+
+let musicStartedByVisitor = false;
+let currentTrack = "";
+
+function updatePlayButtons(isPlaying) {
+  document.querySelectorAll(".play-button").forEach(button => {
+    button.textContent = button.dataset.track === currentTrack && isPlaying ? "Ⅱ" : "▶";
+  });
+}
+
+async function switchTrack(screenId, shouldPlay = musicStartedByVisitor) {
+  const nextTrack = tracks[screenId];
+  if (!nextTrack) return;
+
+  if (currentTrack !== nextTrack) {
+    currentTrack = nextTrack;
+    siteAudio.src = nextTrack;
+    siteAudio.load();
+  }
+
+  if (shouldPlay) {
+    try {
+      await siteAudio.play();
+      musicStartedByVisitor = true;
+      updatePlayButtons(true);
+    } catch (error) {
+      updatePlayButtons(false);
+    }
+  } else {
+    updatePlayButtons(false);
+  }
+}
 
 function showScreen(id) {
   screens.forEach(screen => screen.classList.toggle("active", screen.id === id));
-  audios.forEach(audio => { audio.pause(); audio.currentTime = 0; });
-  document.querySelectorAll(".play-button").forEach(button => button.textContent = "▶");
+  switchTrack(id);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
 document.querySelectorAll("[data-go]").forEach(button => {
   button.addEventListener("click", () => showScreen(button.dataset.go));
 });
 
 document.querySelectorAll(".play-button").forEach(button => {
   button.addEventListener("click", async () => {
-    const audio = document.getElementById(button.dataset.audio);
-    if (!audio) return;
-    if (audio.paused) {
-      audios.forEach(other => { if (other !== audio) { other.pause(); other.currentTime = 0; } });
-      document.querySelectorAll(".play-button").forEach(other => other.textContent = "▶");
+    const screenId = button.dataset.track;
+    const track = tracks[screenId];
+    if (!track) return;
+
+    if (currentTrack !== track) {
+      currentTrack = track;
+      siteAudio.src = track;
+      siteAudio.load();
+    }
+
+    if (siteAudio.paused) {
       try {
-        await audio.play();
-        button.textContent = "Ⅱ";
+        await siteAudio.play();
+        musicStartedByVisitor = true;
+        updatePlayButtons(true);
       } catch (error) {
-        const hint = document.getElementById(audio.id === "song-one" ? "audio-hint-one" : "audio-hint-two");
-        if (hint) hint.textContent = "Song file not found yet. Add the MP3 to the assets folder in the repository.";
+        updatePlayButtons(false);
+        alert("This song couldn't be played. Please check that its MP3 file is uploaded in the assets folder.");
       }
     } else {
-      audio.pause();
-      button.textContent = "▶";
+      siteAudio.pause();
+      updatePlayButtons(false);
     }
   });
-  const audio = document.getElementById(button.dataset.audio);
-  audio.addEventListener("ended", () => { button.textContent = "▶"; });
 });
+
+siteAudio.addEventListener("ended", () => updatePlayButtons(false));
+siteAudio.addEventListener("pause", () => updatePlayButtons(false));
+siteAudio.addEventListener("play", () => updatePlayButtons(true));
 
 const DB_NAME = "iwantuback-memories";
 const STORE = "photos";
